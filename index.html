@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b59"><meta name="description" content="College Step Vel Tech B.Tech fees and scholarship assistant 2027-28">
+<link rel="manifest" href="./manifest.webmanifest"><title>College Step | Vel Tech Fees 2027–28</title>
+<style>
+:root{--navy:#102b59;--blue:#173e73;--red:#90132b;--gold:#f3c94d;--bg:#f3f6fb;--ink:#152238;--muted:#657187;--line:#dce3ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
+header{background:linear-gradient(125deg,var(--navy),var(--blue));color:white;padding:22px 16px 18px;border-bottom:5px solid var(--gold)}
+.wrap{max-width:980px;margin:auto;padding:0 14px}.brand{font-size:13px;font-weight:800;letter-spacing:.12em;color:#ffe48a;text-transform:uppercase}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.1;margin:7px 0}header p{margin:0;color:#e2eaf6}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 0}nav button{white-space:nowrap;background:white;color:var(--navy);border:1px solid var(--line);border-radius:30px;padding:9px 14px;font-weight:750}
+nav button.active{background:var(--red);color:white;border-color:var(--red)}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:8px 0 16px;box-shadow:0 5px 18px #14213b0a}.panel.active{display:block}
+h2{font-size:21px;color:var(--red);margin:0 0 14px}h3{font-size:16px;margin:0 0 8px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:block;font-weight:700;font-size:13px;color:#34445d;margin:0 0 6px}
+select,input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:white;color:var(--ink);font:inherit}.field{margin-bottom:13px}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 15px;background:var(--red);color:white;font-weight:800;font:inherit}
+button.secondary{background:var(--navy)}button.light{background:#edf2f9;color:var(--navy)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border:1px solid var(--line);text-align:left}th{background:var(--navy);color:white}tr:nth-child(even) td{background:#f6f8fc}
+.scroll{overflow:auto}.amount{font-size:27px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums}
+.result{background:#f1f6ff;border:1px solid #d5e2f5;border-radius:13px;padding:15px;margin-top:14px}
+.small{font-size:12px;color:var(--muted)}.notice{background:#fff7dc;border-left:4px solid var(--gold);padding:12px;border-radius:8px;margin-top:13px}
+.tile{background:#f5f8fc;border:1px solid var(--line);padding:13px;border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(min-width:700px){.panel{padding:23px}}@media print{header,nav,.actions,footer{display:none!important}.panel{display:block!important;box-shadow:none;break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">College Step • Admission Partner</div><h1>Vel Tech University</h1><p>B.Tech Fees & Scholarship Assistant · 2027–28</p></div></header>
+<div class="wrap"><nav aria-label="App sections">
+<button class="active" data-tab="calculator">Fee Calculator</button><button data-tab="scholarship">Scholarship</button><button data-tab="fees">Full Fee Table</button><button data-tab="share">WhatsApp Share</button></nav>
+<main>
+<section id="calculator" class="panel active"><h2>Calculate estimated fees</h2><div class="grid">
+<div class="field"><label for="group">Engineering group</label><select id="group"><option value="0">Group I – CSE all branches, AI & DS</option><option value="1">Group II – ECE & IT</option><option value="2">Group III – Aeronautical, Mechanical, Biotechnology</option><option value="3">Group IV – EEE, Civil, Biomedical</option></select></div>
+<div class="field"><label for="category">Fee category</label><select id="category"><option>Merit Fee</option><option>Special Fee</option><option>Standard Fee</option><option>Regular Fee</option></select></div>
+<div class="field"><label for="hostel">Include standard hostel?</label><select id="hostel"><option value="no">No</option><option value="yes">Yes</option></select></div></div>
+<button id="calculate">Calculate fees</button><div id="calcResult" class="result" aria-live="polite"><h3>Estimated amount</h3><p class="small">Choose the group, category and hostel option, then calculate.</p></div>
+<div class="notice small">Estimate based on the VTUEEE 2027 brochure, page 5. It is not an official fee quotation. Deluxe/Super Deluxe hostel rates and transport charges are not specified in the brochure table.</div></section>
+<section id="scholarship" class="panel"><h2>Scholarship eligibility guide</h2><p>Enter PCM aggregate and/or VTUEEE 2027 rank. If both are entered, the app shows the better category based on the brochure’s “whichever is higher” rule.</p>
+<div class="grid"><div class="field"><label for="pcm">PCM aggregate (%)</label><input id="pcm" type="number" min="0" max="100" step=".01" placeholder="Example: 82.5"></div><div class="field"><label for="rank">VTUEEE 2027 rank</label><input id="rank" type="number" min="1" step="1" placeholder="Example: 6200"></div></div>
+<button id="checkScholar">Check indicative category</button><div id="scholarResult" class="result" aria-live="polite"><p class="small">Enter at least one value to check the indicative category.</p></div>
+<div class="notice small">Scholarship is subject to academic verification and seat availability. The University reserves the right to revise admission and scholarship policy.</div></section>
+<section id="fees" class="panel"><h2>Complete fee structure</h2><h3>Annual tuition fees</h3>
+<div class="scroll"><table><thead><tr><th>Fee category</th><th>Group I</th><th>Group II</th><th>Group III</th><th>Group IV</th></tr></thead><tbody>
+<tr><td>Merit Fee</td><td>₹1,80,000</td><td>₹1,45,000</td><td>₹1,20,000</td><td>₹90,000</td></tr>
+<tr><td>Special Fee</td><td>₹2,17,500</td><td>₹1,60,000</td><td>₹1,45,000</td><td>₹1,05,000</td></tr>
+<tr><td>Standard Fee</td><td>₹2,32,500</td><td>₹1,80,000</td><td>₹1,55,000</td><td>₹1,20,000</td></tr>
+<tr><td>Regular Fee</td><td>₹2,90,000</td><td>₹2,05,000</td><td>₹1,80,000</td><td>₹1,40,000</td></tr></tbody></table></div>
+<h3 style="margin-top:18px">Additional annual / one-time charges</h3><div class="scroll"><table><thead><tr><th>Charge</th><th>Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Academic & Career Advancement Fee</td><td>₹17,000</td><td>Per year</td></tr><tr><td>Examination Fee</td><td>₹5,000</td><td>Per year</td></tr><tr><td>Caution Deposit</td><td>₹5,000</td><td>One-time; refundable at end of programme</td></tr></tbody></table></div>
+<h3 style="margin-top:18px">Hostel – standard rooms</h3><div class="scroll"><table><thead><tr><th>Particulars</th><th>Amount</th></tr></thead><tbody><tr><td>Boarding & Lodging</td><td>₹1,08,000</td></tr><tr><td>Hostel Admission Fee</td><td>₹5,000 (one-time)</td></tr><tr><td>Hostel Caution Deposit</td><td>₹5,000 (refundable)</td></tr></tbody></table></div>
+<p class="small">Room options: Single, Double, Triple, 4-sharing and 5-sharing. Higher fees apply for Deluxe and Super Deluxe rooms.</p>
+<h3 style="margin-top:18px">Scholarship criteria</h3><div class="scroll"><table><thead><tr><th>Category</th><th>PCM aggregate</th><th>OR VTUEEE rank</th></tr></thead><tbody>
+<tr><td>Merit Fee</td><td>85%–100%</td><td>1–2,500</td></tr><tr><td>Special Fee</td><td>70%–84.99%</td><td>2,501–7,500</td></tr><tr><td>Standard Fee</td><td>60%–69.99%</td><td>7,501–15,000</td></tr><tr><td>Regular Fee</td><td>Below 60%</td><td>Above 15,000</td></tr></tbody></table></div>
+<div class="notice small">Outstation students must stay in the institution hostel for four years. Hostel/transport fees are subject to annual escalation. Verify final fees and eligibility with the University before payment.</div></section>
+<section id="share" class="panel"><h2>Share fee details with parents / students</h2><p>Prepare a brochure-based fee summary and open WhatsApp to share it.</p>
+<div class="grid"><div class="field"><label for="shareGroup">Group</label><select id="shareGroup"><option>Group I – CSE all branches, AI & DS</option><option>Group II – ECE & IT</option><option>Group III – Aeronautical, Mechanical, Biotechnology</option><option>Group IV – EEE, Civil, Biomedical</option></select></div><div class="field"><label for="shareCategory">Fee category</label><select id="shareCategory"><option>Merit Fee</option><option>Special Fee</option><option>Standard Fee</option><option>Regular Fee</option></select></div></div>
+<div class="actions"><button id="makeMessage">Prepare WhatsApp message</button><button class="secondary" id="openWa">Open WhatsApp</button><button class="light" id="copyMessage">Copy message</button></div>
+<textarea id="message" rows="13" placeholder="Your WhatsApp message will appear here..."></textarea><p class="small">WhatsApp opens in a new tab. Review the message and select the parent/student or group before sending.</p></section>
+</main><footer>College Step · Vel Tech B.Tech Fees Assistant · Based on VTUEEE 2027 brochure, page 5 · For guidance only; final confirmation from University is required.</footer></div>
+<script>
+const tuition={"Merit Fee":[180000,145000,120000,90000],"Special Fee":[217500,160000,145000,105000],"Standard Fee":[232500,180000,155000,120000],"Regular Fee":[290000,205000,180000,140000]};
+const fmt=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
+const groupNames=["Group I – CSE all branches, AI & DS","Group II – ECE & IT","Group III – Aeronautical, Mechanical, Biotechnology","Group IV – EEE, Civil, Biomedical"];
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
+document.getElementById('calculate').addEventListener('click',()=>{
+ const g=+document.getElementById('group').value,c=document.getElementById('category').value,h=document.getElementById('hostel').value==='yes';
+ const t=tuition[c][g],annual=t+17000+5000,one=5000+(h?10000:0),hostelAnnual=h?108000:0,total=annual+hostelAnnual+one;
+ document.getElementById('calcResult').innerHTML=`<h3>${groupNames[g]} · ${c}</h3><div class="grid"><div class="tile"><div class="small">Annual tuition</div><div class="amount">${fmt(t)}</div></div><div class="tile"><div class="small">Annual fees incl. academic & exam</div><div class="amount">${fmt(annual)}</div></div><div class="tile"><div class="small">One-time charges</div><div class="amount">${fmt(one)}</div></div><div class="tile"><div class="small">First-year estimate${h?' with standard hostel':''}</div><div class="amount">${fmt(total)}</div></div></div><p class="small">Annual hostel boarding/lodging: ${fmt(hostelAnnual)}. One-time caution deposits are included in one-time charges and are refundable as stated in the brochure. Figures exclude unlisted charges and require University confirmation.</p>`;
+});
+function pcmTier(v){return v>=85?0:v>=70?1:v>=60?2:3}function rankTier(v){return v<=2500?0:v<=7500?1:v<=15000?2:3}
+document.getElementById('checkScholar').addEventListener('click',()=>{
+ const p=document.getElementById('pcm').value,r=document.getElementById('rank').value,names=['Merit Fee','Special Fee','Standard Fee','Regular Fee'];
+ if(p===''&&r===''){document.getElementById('scholarResult').textContent='Please enter PCM percentage or VTUEEE rank.';return}
+ if(p!==''&&(Number(p)<0||Number(p)>100)){document.getElementById('scholarResult').textContent='Enter a valid PCM percentage from 0 to 100.';return}
+ if(r!==''&&Number(r)<1){document.getElementById('scholarResult').textContent='Enter a valid rank of 1 or above.';return}
+ const vals=[];if(p!=='')vals.push(pcmTier(Number(p)));if(r!=='')vals.push(rankTier(Number(r)));const best=Math.min(...vals);
+ document.getElementById('scholarResult').innerHTML=`<div class="small">Indicative category based on the better entered criterion</div><div class="amount">${names[best]}</div><p class="small">PCM category: ${p===''?'not entered':names[pcmTier(Number(p))]} · VTUEEE rank category: ${r===''?'not entered':names[rankTier(Number(r))]}</p><p class="small">Final eligibility is determined by the University after verification and subject to seat availability.</p>`;
+});
+function buildMessage(){const g=document.getElementById('shareGroup').selectedIndex,c=document.getElementById('shareCategory').value,t=tuition[c][g];return `🎓 *VEL TECH UNIVERSITY – B.TECH ADMISSIONS 2027–28*\n\nDear Parent/Student,\n\nFee details for ${groupNames[g]}:\n\n💰 *${c}: ${fmt(t)} per year*\n\n*Additional annual charges:*\n• Academic & Career Advancement Fee: ₹17,000 per year\n• Examination Fee: ₹5,000 per year\n• Caution Deposit: ₹5,000 one-time (refundable)\n\n🏠 *Standard hostel:*\n• Boarding & Lodging: ₹1,08,000\n• Hostel Admission Fee: ₹5,000 one-time\n• Hostel Caution Deposit: ₹5,000 (refundable)\n\n🏅 Scholarship category is based on PCM aggregate or VTUEEE 2027 rank, whichever is higher, subject to verification and seat availability.\n\n⚠️ Outstation students must stay in the institution hostel for four years. Hostel/transport fees are subject to annual escalation.\n\nFor admission guidance, contact *College Step – Authorised Admission Partner*.\n\n*Note: Figures are from page 5 of the VTUEEE 2027 brochure. Confirm final applicable fees and eligibility with the University before payment.*`;}
+document.getElementById('makeMessage').addEventListener('click',()=>document.getElementById('message').value=buildMessage());
+document.getElementById('openWa').addEventListener('click',()=>{const m=document.getElementById('message').value||buildMessage();document.getElementById('message').value=m;window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener')});
+document.getElementById('copyMessage').addEventListener('click',async()=>{const el=document.getElementById('message');if(!el.value)el.value=buildMessage();try{await navigator.clipboard.writeText(el.value)}catch(e){el.select();document.execCommand('copy')}document.getElementById('copyMessage').textContent='Copied!'});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
