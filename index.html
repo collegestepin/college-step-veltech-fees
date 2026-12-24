@@ -18,6 +18,7 @@ label{display:block;font-weight:700;font-size:13px;color:#34445d;margin:0 0 6px}
 select,input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:white;color:var(--ink);font:inherit}.field{margin-bottom:13px}
 button{cursor:pointer;border:0;border-radius:10px;padding:12px 15px;background:var(--red);color:white;font-weight:800;font:inherit}
 button.secondary{background:var(--navy)}button.light{background:#edf2f9;color:var(--navy)}
+a.action-link{display:inline-block;text-decoration:none;background:var(--navy);color:white;padding:11px 14px;border-radius:10px;font-weight:800}a.action-link:hover{filter:brightness(1.12)}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--navy);color:white}tr:nth-child(even) td{background:#f6f8fc}
 .scroll{overflow:auto}.amount{font-size:27px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums}
@@ -30,8 +31,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 </style></head><body>
 <header><div class="wrap"><div class="header-brand"><div class="logo-pair"><img class="college-logo" src="./college-step-horizontal.svg" alt="College Step – Step to Admission"><img class="veltech-logo" src="./veltech-official-logo.svg" alt="Vel Tech Rangarajan Dr. Sagunthala R&amp;D Institute of Science and Technology"></div><div class="brand-copy"><div class="partner-label">AUTHORISED ADMISSION PARTNER</div><h1>Vel Tech University</h1><p>2027–28 Course Fees · Entrance Exam Dates · Placements</p></div></div></div></header>
 <div class="wrap"><nav aria-label="App sections">
-<button class="active" data-tab="btech">B.Tech Fees</button><button data-tab="otherfees">Other Course Fees</button><button data-tab="lateral">Lateral & Migration</button><button data-tab="hostel">Hostel Fees</button><button data-tab="exams">Entrance Exam Dates</button><button data-tab="placements">Placements</button><button data-tab="payment">Payment QR</button><button data-tab="share">WhatsApp Message</button></nav>
+<button class="active" data-tab="btech">B.Tech Fees</button><button data-tab="otherfees">Other Course Fees</button><button data-tab="lateral">Lateral & Migration</button><button data-tab="hostel">Hostel Fees</button><button data-tab="exams">Entrance Exam Dates</button><button data-tab="placements">Placements</button><button data-tab="payment">Payment QR</button><button data-tab="share">WhatsApp Message</button><button data-tab="apply">Apply & Location</button></nav>
 <main>
+<section id="apply" class="panel"><h2>University Application & Location</h2>
+<p>Use the correct University application link for the programme you are enquiring about. These are the links supplied by College Step.</p>
+<div class="grid">
+<div class="tile"><h3>Engineering / B.Tech</h3><p class="small">Engineering application form</p><a class="action-link" href="https://application.veltech.edu.in/engineering-form?utm_source=COF&amp;utm_medium=CREF419&amp;utm_campaign=VTUEEE2027" target="_blank" rel="noopener">Open Engineering Application ↗</a></div>
+<div class="tile"><h3>Arts & Science</h3><p class="small">University common application portal</p><a class="action-link" href="https://application.veltech.edu.in/?utm_source=COF&amp;utm_medium=CREF419&amp;utm_campaign=NORTH" target="_blank" rel="noopener">Open Arts & Science Application ↗</a></div>
+<div class="tile"><h3>Law</h3><p class="small">University common application portal</p><a class="action-link" href="https://application.veltech.edu.in/?utm_source=COF&amp;utm_medium=CREF419&amp;utm_campaign=NORTH" target="_blank" rel="noopener">Open Law Application ↗</a></div>
+<div class="tile"><h3>Other Courses</h3><p class="small">University common application portal</p><a class="action-link" href="https://application.veltech.edu.in/?utm_source=COF&amp;utm_medium=CREF419&amp;utm_campaign=NORTH" target="_blank" rel="noopener">Open Other Courses Application ↗</a></div>
+<div class="tile"><h3>Vel Tech University – Map</h3><p class="small">Open the location shared by College Step.</p><a class="action-link" href="https://maps.app.goo.gl/dTSgiiWuY3ecPXof8?g_st=aw" target="_blank" rel="noopener">Open University Location in Google Maps ↗</a></div>
+</div>
+<div class="notice small">Please check the programme and details on the University portal before submitting. Arts & Science, Law and other-course links use the common application URL supplied by College Step.</div>
+</section>
 <section id="btech" class="panel active"><h2>B.Tech – Annual Tuition Fee Calculator</h2><div class="grid">
 <div class="field"><label for="group">Engineering group</label><select id="group"><option value="0">Group I – CSE all branches, AI & DS</option><option value="1">Group II – ECE & IT</option><option value="2">Group III – Aeronautical, Mechanical, Biotechnology</option><option value="3">Group IV – EEE, Civil, Biomedical</option></select></div>
 <div class="field"><label for="category">Fee category</label><select id="category"><option>Merit Fee</option><option>Special Fee</option><option>Standard Fee</option><option>Regular Fee</option></select></div>
