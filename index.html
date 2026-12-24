@@ -102,7 +102,48 @@ mtech2:{name:'M.Tech Industrial Safety & Engineering – Seat 26 to 41',fee:'Ann
 msc:{name:'MA English / M.Sc Mathematics, Physics, Chemistry, Data Analytics',fee:'Annual tuition ₹10,000 + exam ₹2,000 = total ₹12,000. Semester payable ₹6,000. Other-course application fee ₹400; admission fee ₹5,000. Caution deposit shown as ₹3,000.'},
 lateral:{name:'B.Tech Lateral Entry – Group I',fee:'Annual tuition ₹1,15,000 + Academic & Career fee ₹17,000 + exam ₹5,000 = total ₹1,37,000. Semester payable ₹68,500. B.Tech application ₹950 standard / ₹500 with College Step coupon; group admission fee applies: Group I ₹20,000, Groups II–IV ₹10,000.'}
 };
-function buildMessage(){const id=document.getElementById('courseSelect').value;let course=courses[id],fee=course.fee;if(id==='btech'){let g=+document.getElementById('waGroup').value,c=document.getElementById('waCategory').value;fee=groupNames[g]+' – '+c+' annual tuition '+fmt(tuition[c][g])+'. Additional annual Academic & Career Advancement Fee ₹17,000 + Examination Fee ₹5,000. Group admission fee '+(g===0?'₹20,000':'₹10,000')+'. Application fee ₹950 standard; ₹500 with College Step coupon. One-time refundable caution deposit ₹5,000.';}return '🎓 *VEL TECH UNIVERSITY – ADMISSIONS 2027–28*\n\nDear Parent / Student,\n\n📘 *Programme:* '+course.name+'\n💰 *Fee details:*\n'+fee+'\n\n🏠 *Hostel fees per year:*\n• 2-sharing AC: ₹1,65,000\n• 3/4-sharing Deluxe AC: ₹1,55,000\n• 4-sharing AC: ₹1,45,000\n• Deluxe Non-AC: ₹1,20,000\n• Standard Non-AC: ₹1,08,000\n• Hostel admission ₹5,000 one-time; caution deposit ₹5,000 refundable.\n\n🗓️ *VTUEEE 2027 B.Tech entrance exam schedule:*\n• Phase I: 9–10 Jan 2027 | Result: 18 Jan\n• Phase II: 13–14 Feb 2027 | Result: 22 Feb\n• Phase III: 20–21 Mar 2027 | Result: 29 Mar\n• Phase IV: 17–18 Apr 2027 | Result: 26 Apr\n• Application fee: ₹950\n(Entrance dates apply to VTUEEE B.Tech; other programmes may have a separate selection process.)\n\n🚀 *Placement highlights (not a job guarantee):*\n• University Strategic Plan 2021–26 lists a 2025–26 target of up to ₹50 LPA highest salary and ₹6 LPA median salary. These are plan targets, not guaranteed/confirmed individual offers.\n• University Annual Report 2024–25 reports maximum ₹11.5 LPA, average ₹5.75 LPA; 310 placed out of 434 eligible and 39 companies visited.\n\n🤝 *College Step – Your Admission Partner*\nOther courses: application ₹400 + admission ₹5,000. B.Tech: application ₹950 standard / ₹500 with College Step coupon; admission Group I ₹20,000, Groups II–IV ₹10,000. Get guidance on courses, fees, hostel and admission process.\n\n*Important:* Fees are based on Vel Tech fee structure PDF dated 31-07-2026 and the VTUEEE 2027 brochure. Seat categories and final fees are subject to University verification and availability. Please confirm before payment.';}
+function buildMessage(){
+ const id=document.getElementById('courseSelect').value;
+ const course=courses[id];
+ let fee=course.fee;
+ if(id==='btech'){
+  const g=+document.getElementById('waGroup').value;
+  const c=document.getElementById('waCategory').value;
+  fee=groupNames[g]+' – '+c+' annual tuition '+fmt(tuition[c][g])+'. Additional annual Academic & Career Advancement Fee ₹17,000 + Examination Fee ₹5,000. Group admission fee '+(g===0?'₹20,000':'₹10,000')+'. Application fee ₹950 standard; ₹500 with College Step coupon. One-time refundable caution deposit ₹5,000.';
+ }
+ return `🎓 *VEL TECH UNIVERSITY – ADMISSIONS 2027–28*
+
+Dear Parent / Student,
+
+📘 *Programme:* ${course.name}
+💰 *Fee details:*
+${fee}
+
+🏠 *Hostel fees per year:*
+• 2-sharing AC: ₹1,65,000
+• 3/4-sharing Deluxe AC: ₹1,55,000
+• 4-sharing AC: ₹1,45,000
+• Deluxe Non-AC: ₹1,20,000
+• Standard Non-AC: ₹1,08,000
+• Hostel admission ₹5,000 one-time; caution deposit ₹5,000 refundable.
+
+🗓️ *VTUEEE 2027 B.Tech entrance exam schedule:*
+• Phase I: 9–10 Jan 2027 | Result: 18 Jan
+• Phase II: 13–14 Feb 2027 | Result: 22 Feb
+• Phase III: 20–21 Mar 2027 | Result: 29 Mar
+• Phase IV: 17–18 Apr 2027 | Result: 26 Apr
+• Application fee: ₹950
+(Entrance dates apply to VTUEEE B.Tech; other programmes may have a separate selection process.)
+
+🚀 *Placement highlights (not a job guarantee):*
+• University Strategic Plan 2021–26 lists a 2025–26 target of up to ₹50 LPA highest salary and ₹6 LPA median salary. These are plan targets, not guaranteed/confirmed individual offers.
+• University Annual Report 2024–25 reports maximum ₹11.5 LPA, average ₹5.75 LPA; 310 placed out of 434 eligible and 39 companies visited.
+
+🤝 *College Step – Your Admission Partner*
+Other courses: application ₹400 + admission ₹5,000. B.Tech: application ₹950 standard / ₹500 with College Step coupon; admission Group I ₹20,000, Groups II–IV ₹10,000. Get guidance on courses, fees, hostel and admission process.
+
+*Important:* Fees are based on Vel Tech fee structure PDF dated 31-07-2026 and the VTUEEE 2027 brochure. Seat categories and final fees are subject to University verification and availability. Please confirm before payment.`;
+}
 document.getElementById('makeMessage').addEventListener('click',()=>document.getElementById('message').value=buildMessage());
 document.getElementById('openWa').addEventListener('click',()=>{const m=document.getElementById('message').value||buildMessage();document.getElementById('message').value=m;window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener')});
 document.getElementById('copyMessage').addEventListener('click',async()=>{const el=document.getElementById('message');if(!el.value)el.value=buildMessage();try{await navigator.clipboard.writeText(el.value)}catch(e){el.select();document.execCommand('copy')}document.getElementById('copyMessage').textContent='Copied!'});
