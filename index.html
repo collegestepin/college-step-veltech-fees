@@ -88,7 +88,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 
 <section id="payment" class="panel"><h2>Admission Fee Payment – Scan & Pay</h2><div class="fee-highlight"><h3>Scan to Pay Admission Fees</h3><div style="max-width:360px;margin:12px auto;background:white;border:3px solid #173e73;border-radius:16px;padding:16px"><img src="./payment-qr.svg" alt="College Step admission payment QR code" style="display:block;width:100%;height:auto;image-rendering:pixelated"><p style="text-align:center;font-weight:900;color:#102b59;margin:8px 0 0">SCAN & PAY</p></div><p style="text-align:center;font-weight:800;color:#102b59">Vel Tech University – Admissions 2027–28</p><p class="small" style="text-align:center">After payment, save the transaction confirmation and share it with your College Step admission counsellor.</p><div class="actions" style="justify-content:center"><a href="https://p.ppsl.io/PYTMPS/y9QMmk" target="_blank" rel="noopener" style="display:inline-block;background:#102b59;color:white;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:800">Open Payment Link</a><button type="button" id="sharePayment">Share Payment Details</button><button type="button" class="secondary" id="whatsappPayment">Share on WhatsApp</button></div></div><div class="notice small">Please verify the payee name and amount shown in your payment app before authorising any transaction. Do not pay if the displayed recipient details are unexpected.</div></section>
 <section id="brochure" class="panel"><h2>VTUEEE 2027 – Official Brochure</h2><p>View the official 11-page VTUEEE 2027 brochure on your mobile, download a copy, or share the brochure link.</p><div class="actions"><a class="action-link" href="https://www.dropbox.com/scl/fi/pguqv7fvem7xjsegxx2ml/VTUEEE_2027_Official_Brochure.pdf?rlkey=2pu7syhwpebsvegm2blbpfit2&amp;st=sekesnw5&amp;dl=0" target="_blank" rel="noopener">View PDF ↗</a><a class="action-link" href="https://www.dropbox.com/scl/fi/pguqv7fvem7xjsegxx2ml/VTUEEE_2027_Official_Brochure.pdf?rlkey=2pu7syhwpebsvegm2blbpfit2&amp;st=sekesnw5&amp;dl=1">Download PDF ↓</a><button type="button" id="shareBrochure">Share PDF</button></div><div class="brochure-frame"><iframe title="VTUEEE 2027 Official Brochure" src="https://www.dropbox.com/scl/fi/pguqv7fvem7xjsegxx2ml/VTUEEE_2027_Official_Brochure.pdf?rlkey=2pu7syhwpebsvegm2blbpfit2&amp;st=sekesnw5&amp;raw=1" loading="lazy" allow="fullscreen"></iframe></div><p class="small">If the preview does not load on your phone, use View PDF or Download PDF above.</p></section>
-<section id="share" class="panel"><h2>WhatsApp Admission Message</h2><p>Choose a course and generate a parent/student message with the fee details, entrance schedule and placement highlights.</p>
+<section id="share" class="panel"><h2>WhatsApp Admission Message</h2><p>Choose a course and generate a parent/student message with applicable fee details and placement highlights. VTUEEE Phase I–IV dates appear only for regular B.Tech.</p>
 <div class="grid"><div class="field"><label for="waLanguage">Message language</label><select id="waLanguage"><option value="both">English + தமிழ்</option><option value="en">English only</option><option value="ta">தமிழ் மட்டும்</option></select></div><div class="field"><label for="courseSelect">Course / programme</label><select id="courseSelect"><option value="btech">B.Tech – Regular (Group I)</option><option value="law">Law – BA.LLB / B.Com LLB / BBA LLB</option><option value="media">B.Sc Visual Communication</option><option value="multimedia">B.Sc Multimedia</option><option value="bba">BBA</option><option value="bcom">B.Com</option><option value="mba1">MBA – Seat 1 to 50</option><option value="mba2">MBA – Seat 51 to 90</option><option value="mba3">MBA – Seat 91 to 120</option><option value="mtech">M.Tech</option><option value="mtech1">M.Tech Industrial Safety – Seat 1 to 25</option><option value="mtech2">M.Tech Industrial Safety – Seat 26 to 41</option><option value="msc">MA English / M.Sc programmes</option><option value="lateral">B.Tech Lateral Entry – Group I</option></select></div><div class="field"><label for="waGroup">B.Tech group (if B.Tech)</label><select id="waGroup"><option value="0">Group I – CSE / AI & DS</option><option value="1">Group II – ECE / IT</option><option value="2">Group III – Aero / Mech / Bio Tech</option><option value="3">Group IV – EEE / Civil / Biomedical</option></select></div><div class="field"><label for="waCategory">B.Tech fee category</label><select id="waCategory"><option>Merit Fee</option><option>Special Fee</option><option>Standard Fee</option><option>Regular Fee</option></select></div></div>
 <div class="actions"><button id="makeMessage">Generate WhatsApp Message</button><button class="secondary" id="openWa">Open WhatsApp</button><button class="light" id="copyMessage">Copy Message</button></div>
 <textarea id="message" rows="18" placeholder="Generated WhatsApp message will appear here..."></textarea><p class="small">Review the message before sending. Fee figures are from the applicable brochure schedule and should be reconfirmed with the University.</p></section>
@@ -129,6 +129,7 @@ function buildMessage(){
  } else {
   feeTa=fee.replaceAll('Annual tuition','ஆண்டு கல்விக் கட்டணம்').replaceAll('annual tuition','ஆண்டு கல்விக் கட்டணம்').replaceAll('exam','தேர்வு').replaceAll('total annual','மொத்த ஆண்டு கட்டணம்').replaceAll('Semester payable','ஒரு செமஸ்டருக்கான கட்டணம்').replaceAll('Other-course application fee','மற்ற படிப்புகளுக்கான விண்ணப்பக் கட்டணம்').replaceAll('admission fee','சேர்க்கைக் கட்டணம்').replaceAll('caution deposit','திருப்பித் தரப்படும் முன்பணம்').replaceAll('refundable','திருப்பித் தரப்படும்');
  }
+ const entranceEnglish=id==='btech'?"🗓️ *VTUEEE 2027 B.Tech entrance exam schedule:*\n• Phase I: 9–10 Jan 2027 | Result: 18 Jan\n• Phase II: 13–14 Feb 2027 | Result: 22 Feb\n• Phase III: 20–21 Mar 2027 | Result: 29 Mar\n• Phase IV: 17–18 Apr 2027 | Result: 26 Apr\n• Standard application fee: ₹950\n• College Step coupon offer: ₹500 (when accepted by the University)\n(Entrance dates apply to VTUEEE B.Tech; other programmes may have a separate selection process.)":'';
  const english=`🎓 *VEL TECH UNIVERSITY – ADMISSIONS 2027–28*
 
 Dear Parent / Student,
@@ -145,14 +146,7 @@ ${fee}
 • Standard Non-AC: ₹1,08,000
 • Hostel admission ₹5,000 one-time; caution deposit ₹5,000 refundable.
 
-🗓️ *VTUEEE 2027 B.Tech entrance exam schedule:*
-• Phase I: 9–10 Jan 2027 | Result: 18 Jan
-• Phase II: 13–14 Feb 2027 | Result: 22 Feb
-• Phase III: 20–21 Mar 2027 | Result: 29 Mar
-• Phase IV: 17–18 Apr 2027 | Result: 26 Apr
-• Standard application fee: ₹950
-• College Step coupon offer: ₹500 (when accepted by the University)
-(Entrance dates apply to VTUEEE B.Tech; other programmes may have a separate selection process.)
+${entranceEnglish}
 
 🚀 *Placement highlights (not a job guarantee):*
 • University Strategic Plan 2021–26 lists a 2025–26 target of up to ₹50 LPA highest salary and ₹6 LPA median salary. These are plan targets, not guaranteed/confirmed individual offers.
@@ -162,6 +156,7 @@ ${fee}
 Other courses: application ₹400 + admission ₹5,000. B.Tech: application ₹950 standard / ₹500 with College Step coupon; admission Group I ₹20,000, Groups II–IV ₹10,000. Get guidance on courses, fees, hostel and admission process.
 
 *Important:* Fees are based on Vel Tech fee structure PDF dated 31-07-2026 and the VTUEEE 2027 brochure. Seat categories and final fees are subject to University verification and availability. Please confirm before payment.`;
+ const entranceTamil=id==='btech'?"🗓️ *VTUEEE 2027 B.Tech நுழைவுத் தேர்வு தேதிகள்:*\n• முதல் கட்டம்: 9–10 ஜனவரி 2027 | முடிவு: 18 ஜனவரி\n• இரண்டாம் கட்டம்: 13–14 பிப்ரவரி 2027 | முடிவு: 22 பிப்ரவரி\n• மூன்றாம் கட்டம்: 20–21 மார்ச் 2027 | முடிவு: 29 மார்ச்\n• நான்காம் கட்டம்: 17–18 ஏப்ரல் 2027 | முடிவு: 26 ஏப்ரல்\n• வழக்கமான விண்ணப்பக் கட்டணம்: ₹950\n• College Step coupon பயன்படுத்தி பல்கலைக்கழகம் ஏற்றுக்கொண்டால்: ₹500\n(இந்தத் தேர்வு தேதிகள் B.Tech VTUEEE-க்கு மட்டும். மற்ற படிப்புகளுக்கு தனித் தேர்வு முறை இருக்கலாம்.)":'';
  const tamil=`🎓 *வேல்டெக் பல்கலைக்கழகம் – 2027–28 சேர்க்கை*
 
 அன்புள்ள பெற்றோர் / மாணவர்களே,
@@ -178,14 +173,7 @@ ${feeTa}
 • Standard Non-AC அறை: ₹1,08,000
 • விடுதி சேர்க்கைக் கட்டணம் ₹5,000 (ஒருமுறை); திருப்பித் தரப்படும் முன்பணம் ₹5,000.
 
-🗓️ *VTUEEE 2027 B.Tech நுழைவுத் தேர்வு தேதிகள்:*
-• முதல் கட்டம்: 9–10 ஜனவரி 2027 | முடிவு: 18 ஜனவரி
-• இரண்டாம் கட்டம்: 13–14 பிப்ரவரி 2027 | முடிவு: 22 பிப்ரவரி
-• மூன்றாம் கட்டம்: 20–21 மார்ச் 2027 | முடிவு: 29 மார்ச்
-• நான்காம் கட்டம்: 17–18 ஏப்ரல் 2027 | முடிவு: 26 ஏப்ரல்
-• வழக்கமான விண்ணப்பக் கட்டணம்: ₹950
-• College Step coupon பயன்படுத்தி பல்கலைக்கழகம் ஏற்றுக்கொண்டால்: ₹500
-(இந்தத் தேர்வு தேதிகள் B.Tech VTUEEE-க்கு மட்டும். மற்ற படிப்புகளுக்கு தனித் தேர்வு முறை இருக்கலாம்.)
+${entranceTamil}
 
 🚀 *வேலைவாய்ப்பு விவரங்கள் (வேலை உறுதி அல்ல):*
 • பல்கலைக்கழகத்தின் 2021–26 திட்டத்தில் 2025–26 ஆண்டுக்கான அதிகபட்ச சம்பள இலக்கு ₹50 LPA; நடுத்தர சம்பள இலக்கு ₹6 LPA. இவை திட்ட இலக்குகள் மட்டுமே; உறுதியான வேலைவாய்ப்பு அல்லது சம்பளம் அல்ல.
