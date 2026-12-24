@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 88" role="img" aria-label="College Step – Step to Admission">
+<rect width="384" height="88" fill="#fff"/>
+<g transform="translate(2 2)">
+<path d="M4 17 L4 62 Q29 53 54 78 Q79 53 104 62 L104 17 L83 12 L54 61 L25 12Z" fill="#ef1d24"/>
+<path d="M15 8 L15 57 Q35 54 54 78 Q73 54 93 57 L93 8 L76 6 L54 61 L32 6Z" fill="#f4c51b"/>
+<path d="M29 1 L29 51 Q43 54 54 78 Q65 54 79 51 L79 1 Q65 5 54 34 Q43 5 29 1Z" fill="#16bf36"/>
+<path d="M0 78 Q25 91 54 79 Q83 91 108 78" fill="none" stroke="#101820" stroke-width="2.2"/>
+</g>
+<text x="132" y="45" font-family="Georgia,serif" font-size="27" letter-spacing="2.1" fill="#102b59">COLLEGE STEP</text>
+<text x="194" y="67" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" letter-spacing="1.7" fill="#263746">Step to Admission</text>
+</svg>
