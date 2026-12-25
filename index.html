@@ -182,53 +182,33 @@ async function loadHtml2Canvas(){
  return html2canvasLoader;
 }
 document.querySelectorAll('[data-share-page]').forEach(button=>button.addEventListener('click',async()=>{
- const panel=document.getElementById(button.dataset.sharePage);
- if(!panel)return;
+ const panel=document.getElementById(button.dataset.sharePage);if(!panel)return;
  const title=panel.querySelector('h2')?.textContent?.trim()||'Vel Tech University Details';
- const original=button.innerText;
- button.disabled=true;button.innerText='Preparing page image…';
+ const original=button.innerText;button.disabled=true;button.innerText='Preparing page image…';
+ let stage=null;
  try{
   const render=await loadHtml2Canvas();
-  const canvas=await render(panel,{
-   scale:2,
-   useCORS:true,
-   allowTaint:false,
-   backgroundColor:'#ffffff',
-   logging:false,
-   scrollX:0,
-   scrollY:0,
-   windowWidth:Math.max(document.documentElement.clientWidth,panel.scrollWidth,1100),
-   onclone:(doc)=>{
-    const cloned=doc.getElementById(panel.id);
-    if(cloned){
-     cloned.style.display='block';
-     cloned.style.visibility='visible';
-     cloned.style.opacity='1';
-     cloned.style.width=Math.max(panel.scrollWidth,1100)+'px';
-     cloned.style.maxWidth='none';
-     cloned.style.margin='0';
-     cloned.style.boxShadow='none';
-     cloned.querySelectorAll('.page-share').forEach(el=>el.remove());
-     cloned.querySelectorAll('.scroll').forEach(el=>{el.style.overflow='visible';el.style.width='100%';});
-    }
-   }
-  });
+  const rect=panel.getBoundingClientRect();
+  const width=Math.max(320,Math.ceil(rect.width||panel.clientWidth||panel.scrollWidth||900));
+  const height=Math.max(300,Math.ceil(panel.scrollHeight||panel.offsetHeight||rect.height||600));
+  stage=document.createElement('div');
+  stage.style.cssText='position:fixed;left:0;top:0;z-index:2147483647;width:'+width+'px;height:auto;min-height:'+height+'px;overflow:visible;display:block;visibility:visible;opacity:1;background:#ffffff;color:#152238;padding:0;margin:0;';
+  const clone=panel.cloneNode(true);clone.classList.add('active');clone.style.cssText+=';display:block!important;visibility:visible!important;opacity:1!important;width:'+width+'px!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;box-shadow:none!important;';
+  clone.querySelectorAll('.page-share').forEach(el=>el.remove());
+  clone.querySelectorAll('.scroll').forEach(el=>{el.style.overflow='visible';el.style.maxWidth='none';});
+  stage.appendChild(clone);document.body.appendChild(stage);
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const actualHeight=Math.max(clone.scrollHeight,clone.offsetHeight,height);
+  const canvas=await render(stage,{width, height:actualHeight,windowWidth:width,windowHeight:actualHeight,scale:2,backgroundColor:'#ffffff',useCORS:true,allowTaint:false,logging:false,scrollX:0,scrollY:0});
   if(!canvas.width||!canvas.height)throw new Error('The page image is empty. Please retry once.');
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!blob||blob.size<1500)throw new Error('The page image could not be generated. Please retry.');
   const safe=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const file=new File([blob],(safe||'vel-tech-details')+'.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-   await navigator.share({title:'College Step – '+title,files:[file]});
-  }else{
-   const url=URL.createObjectURL(blob),a=document.createElement('a');
-   a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
-   setTimeout(()=>URL.revokeObjectURL(url),30000);
-   alert('Page image downloaded. You can now share the PNG on WhatsApp.');
-  }
- }catch(e){
-  if(e.name!=='AbortError')alert('Page image sharing failed: '+(e.message||'Please try again.'));
- }finally{button.disabled=false;button.innerText=original;}
+  if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({title:'College Step – '+title,files:[file]});
+  else{const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=file.name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);alert('Page image downloaded. You can now share the PNG on WhatsApp.');}
+ }catch(e){if(e.name!=='AbortError')alert('Page image sharing failed: '+(e.message||'Please try again.'));}
+ finally{if(stage)stage.remove();button.disabled=false;button.innerText=original;}
 }));
 document.getElementById('makeMessage').addEventListener('click',()=>document.getElementById('message').value=buildMessage());
 document.getElementById('openWa').addEventListener('click',()=>{const m=document.getElementById('message').value||buildMessage();document.getElementById('message').value=m;window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener')});
