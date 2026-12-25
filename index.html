@@ -166,7 +166,70 @@ ${id==='btech'?'*Important:* Fees are based on Vel Tech fee structure PDF dated 
  return english;
 }
 function wrapShareText(ctx,text,maxWidth){const words=String(text).split(/\\s+/);const lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);return lines;}
-document.querySelectorAll('[data-share-page]').forEach(button=>button.addEventListener('click',async()=>{const panel=document.getElementById(button.dataset.sharePage);const title=panel.querySelector('h2')?.textContent?.trim()||'Vel Tech University Details';const original=button.innerText;button.disabled=true;button.innerText='Preparing image…';try{const W=1200,P=64,contentW=W-P*2,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw new Error('Image canvas is not supported.');const blocks=[];if(button.dataset.sharePage==='hostel'){blocks.push({type:'text',text:'Annual hostel fees and semester instalments as shown in the uploaded fee PDF (31-07-2026).'});blocks.push({type:'table',rows:[['Room type','Room category','Annual hostel fee','Per semester'],['2 in 1 room','AC','₹1,65,000','₹82,500'],['3/4 in 1 room','Deluxe AC','₹1,55,000','₹77,500'],['4 in 1 room','AC','₹1,45,000','₹72,500'],['Deluxe room','Non-AC','₹1,20,000','₹60,000'],['Standard room','Non-AC','₹1,08,000','₹54,000']]});blocks.push({type:'cards',cards:['Hostel admission fee  ₹5,000  One-time payment','Hostel caution deposit  ₹5,000  Refundable at programme end']});blocks.push({type:'notice',text:'PDF note: SAARC programmes have no institution or hostel caution deposit and no hostel admission fee. Confirm room availability and applicable charges with the University.'});}else{[...panel.children].forEach(el=>{if(el.classList.contains('page-share'))return;if(el.tagName==='TABLE'||el.querySelector('table')){el.querySelectorAll('table').forEach(table=>{const rows=[...table.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('th,td')].map(td=>td.textContent.trim()));if(rows.length)blocks.push({type:'table',rows});});}else if(el.classList.contains('grid')){const cards=[...el.querySelectorAll('.tile,.fee-item')].map(c=>c.innerText.trim()).filter(Boolean);if(cards.length)blocks.push({type:'cards',cards});}else{const t=el.innerText?.trim();if(t)blocks.push({type:el.classList.contains('notice')?'notice':'text',text:t});}});}if(!blocks.length)throw new Error('No page details found.');const measureLines=(text,font,max)=>{ctx.font=font;return wrapShareText(ctx,text,max);};let total=260;for(const b of blocks){if(b.type==='table'){total+=54;for(const row of b.rows){const cellLines=row.map(v=>measureLines(v,'bold 23px Arial',contentW/Math.max(1,row.length)-24).length);total+=Math.max(54,Math.max(...cellLines)*34+22);}}else if(b.type==='cards'){total+=Math.ceil(b.cards.length/2)*150+24;}else{const font=b.type==='notice'?'22px Arial':'25px Arial';total+=measureLines(b.text,font,contentW-48).length*36+34;}}total+=110;if(total>16000)throw new Error('This page is too long for one image.');canvas.width=W;canvas.height=total;const grad=ctx.createLinearGradient(0,0,W,0);grad.addColorStop(0,'#102b59');grad.addColorStop(1,'#173e73');ctx.fillStyle='#f3f6fb';ctx.fillRect(0,0,W,total);ctx.fillStyle=grad;ctx.fillRect(0,0,W,190);ctx.fillStyle='#f3c94d';ctx.fillRect(0,184,W,6);ctx.fillStyle='#ffffff';ctx.font='bold 42px Arial';ctx.fillText('COLLEGE STEP',P,70);ctx.font='26px Arial';ctx.fillText('AUTHORISED ADMISSION PARTNER',P,116);ctx.fillStyle='#ffe48a';ctx.font='24px Arial';ctx.fillText('VEL TECH UNIVERSITY 2027–28',P,158);let y=250;ctx.fillStyle='#90132b';ctx.font='bold 38px Arial';for(const line of wrapShareText(ctx,title,contentW)){ctx.fillText(line,P,y);y+=48;}y+=14;for(const b of blocks){if(b.type==='table'){const cols=Math.max(...b.rows.map(r=>r.length));const cw=contentW/cols;for(let ri=0;ri<b.rows.length;ri++){const row=b.rows[ri];const cellLines=row.map(v=>measureLines(v,ri===0?'bold 22px Arial':'21px Arial',cw-26));const rh=Math.max(58,Math.max(...cellLines.map(a=>a.length))*31+22);ctx.fillStyle=ri===0?'#102b59':ri%2===0?'#eaf0f8':'#ffffff';ctx.fillRect(P,y,contentW,rh);ctx.strokeStyle='#dce3ed';ctx.lineWidth=2;ctx.strokeRect(P,y,contentW,rh);row.forEach((v,ci)=>{ctx.fillStyle=ri===0?'#ffffff':'#152238';ctx.font=ri===0?'bold 22px Arial':'21px Arial';const ls=cellLines[ci];ls.forEach((line,li)=>ctx.fillText(line,P+ci*cw+12,y+36+li*30, cw-24));if(ci>0){ctx.beginPath();ctx.moveTo(P+ci*cw,y);ctx.lineTo(P+ci*cw,y+rh);ctx.stroke();}});y+=rh;}y+=24;}else if(b.type==='cards'){const gap=18,cw=(contentW-gap)/2;b.cards.forEach((card,idx)=>{const lines=measureLines(card,'bold 23px Arial',cw-36);const x=P+(idx%2)*(cw+gap),cy=y+Math.floor(idx/2)*150;ctx.fillStyle='#fff8df';ctx.strokeStyle='#e7c95b';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,cy,cw,132,16);ctx.fill();ctx.stroke();ctx.fillStyle='#152238';ctx.font='bold 23px Arial';lines.slice(0,3).forEach((line,li)=>ctx.fillText(line,x+18,cy+42+li*31,cw-36));});y+=Math.ceil(b.cards.length/2)*150+24;}else{const notice=b.type==='notice';const font=notice?'22px Arial':'25px Arial',lines=measureLines(b.text,font,contentW-48),boxH=lines.length*36+32;ctx.fillStyle=notice?'#fff7dc':'#ffffff';ctx.strokeStyle=notice?'#f3c94d':'#dce3ed';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(P,y,contentW,boxH,14);ctx.fill();ctx.stroke();ctx.fillStyle='#152238';ctx.font=font;lines.forEach((line,li)=>ctx.fillText(line,P+24,y+40+li*36));y+=boxH+20;}}ctx.fillStyle='#657187';ctx.font='20px Arial';ctx.fillText('College Step · Authorised Admission Partner · Please verify final fees with the University.',P,total-36);const blob=await new Promise(resolve=>canvas.toBlob?canvas.toBlob(resolve,'image/png'):resolve(null));if(!blob||blob.size<1000)throw new Error('Could not create PNG image.');const safe=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const file=new File([blob],(safe||'vel-tech-details')+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:'College Step – '+title,files:[file]});}else{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);alert('Branded PNG downloaded. Share it on WhatsApp.');}}catch(e){if(e.name!=='AbortError')alert('Image sharing failed: '+e.message);}finally{button.disabled=false;button.innerText=original;}}));
+let html2canvasLoader;
+async function loadHtml2Canvas(){
+ if(window.html2canvas)return window.html2canvas;
+ if(!html2canvasLoader){
+  html2canvasLoader=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+   script.crossOrigin='anonymous';
+   script.onload=()=>window.html2canvas?resolve(window.html2canvas):reject(new Error('Image renderer did not load.'));
+   script.onerror=()=>reject(new Error('Could not load the page image renderer. Check your internet connection and try again.'));
+   document.head.appendChild(script);
+  });
+ }
+ return html2canvasLoader;
+}
+document.querySelectorAll('[data-share-page]').forEach(button=>button.addEventListener('click',async()=>{
+ const panel=document.getElementById(button.dataset.sharePage);
+ if(!panel)return;
+ const title=panel.querySelector('h2')?.textContent?.trim()||'Vel Tech University Details';
+ const original=button.innerText;
+ button.disabled=true;button.innerText='Preparing page image…';
+ try{
+  const render=await loadHtml2Canvas();
+  const canvas=await render(panel,{
+   scale:2,
+   useCORS:true,
+   allowTaint:false,
+   backgroundColor:'#ffffff',
+   logging:false,
+   scrollX:0,
+   scrollY:0,
+   windowWidth:Math.max(document.documentElement.clientWidth,panel.scrollWidth,1100),
+   onclone:(doc)=>{
+    const cloned=doc.getElementById(panel.id);
+    if(cloned){
+     cloned.style.display='block';
+     cloned.style.visibility='visible';
+     cloned.style.opacity='1';
+     cloned.style.width=Math.max(panel.scrollWidth,1100)+'px';
+     cloned.style.maxWidth='none';
+     cloned.style.margin='0';
+     cloned.style.boxShadow='none';
+     cloned.querySelectorAll('.page-share').forEach(el=>el.remove());
+     cloned.querySelectorAll('.scroll').forEach(el=>{el.style.overflow='visible';el.style.width='100%';});
+    }
+   }
+  });
+  if(!canvas.width||!canvas.height)throw new Error('The page image is empty. Please retry once.');
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!blob||blob.size<1500)throw new Error('The page image could not be generated. Please retry.');
+  const safe=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const file=new File([blob],(safe||'vel-tech-details')+'.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({title:'College Step – '+title,files:[file]});
+  }else{
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+   alert('Page image downloaded. You can now share the PNG on WhatsApp.');
+  }
+ }catch(e){
+  if(e.name!=='AbortError')alert('Page image sharing failed: '+(e.message||'Please try again.'));
+ }finally{button.disabled=false;button.innerText=original;}
+}));
 document.getElementById('makeMessage').addEventListener('click',()=>document.getElementById('message').value=buildMessage());
 document.getElementById('openWa').addEventListener('click',()=>{const m=document.getElementById('message').value||buildMessage();document.getElementById('message').value=m;window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener')});
 document.getElementById('copyMessage').addEventListener('click',async()=>{const el=document.getElementById('message');if(!el.value)el.value=buildMessage();try{await navigator.clipboard.writeText(el.value)}catch(e){el.select();document.execCommand('copy')}document.getElementById('copyMessage').textContent='Copied!'});
